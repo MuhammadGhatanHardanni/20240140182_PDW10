@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Peminatan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="card">
+    <div class="header">
+      <div class="badge">✦ Formulir</div>
+      <h1>Pendaftaran<br><span>Peminatan</span></h1>
+      <p>Lengkapi data diri Anda untuk mendaftar peminatan studi.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <form onsubmit="return false;">
+
+      <div class="row-2">
+        <div class="form-group">
+          <label class="field-label" for="nama">Nama</label>
+          <input type="text" id="nama" placeholder="Nama lengkap">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="nim">NIM</label>
+          <input type="text" id="nim" placeholder="NIM Anda">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="radio-section-label">Peminatan pada bidang</div>
+        <div class="radio-grid">
+          <div class="radio-option">
+            <input type="radio" name="peminatan" id="programming" value="programming" checked>
+            <label for="programming"><span class="dot"></span>Programming</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="peminatan" id="desain" value="desain">
+            <label for="desain"><span class="dot"></span>Desain</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="peminatan" id="jaringan" value="jaringan">
+            <label for="jaringan"><span class="dot"></span>Jaringan</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="peminatan" id="data" value="data">
+            <label for="data"><span class="dot"></span>Data</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="alamat">Alamat</label>
+        <textarea id="alamat" placeholder="Tulis alamat lengkap Anda..."></textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label class="field-label" for="angkatan">Pilih Angkatan</label>
+          <div class="select-wrapper">
+            <select id="angkatan">
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="tanggal">Tanggal</label>
+          <div class="date-wrapper">
+            <input type="date" id="tanggal">
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="kirimData()">Kirim Data →</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon">✓</div>
+      <div>
+        <div class="modal-title">Data Terkirim</div>
+        <div class="modal-subtitle">Ringkasan pendaftaran Anda</div>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <button class="btn-ok" onclick="tutupModal()">OK, Selesai</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
